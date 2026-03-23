@@ -1,10 +1,35 @@
-This project provides a Python-based solution for processing and enriching broadcast metadata using the DIGIAS (PHONONET) API.
+# Composer Extraction & Normalization Tool
 
-It reads input data from Excel files, validates and transforms metadata, and enriches missing fields such as composer, ISRC, artist, and title. The script handles large datasets by batching requests and ensures data consistency and reliability.
+## Overview
 
-Key features:
-- Metadata enrichment via API (composer, ISRC, artist, title)
-- Support for large datasets with batching
-- Data validation and filtering
-- Integration with Excel workflows
-- Designed for broadcast reporting and data processing pipelines
+This project provides a Python-based solution for extracting and normalizing composer names from structured metadata.
+
+It processes input data from CSV files, applies strict parsing and validation rules, and outputs clean and standardized composer datasets. The tool is designed to filter out invalid or non-person entries and ensure high data quality for further processing and analysis.
+
+---
+
+## Features
+
+- Strict extraction of composer names from metadata fields  
+- Validation to ensure only real person names are retained  
+- Normalization of names (e.g., "Last, First" → "First Last")  
+- Filtering of invalid, noisy, or non-relevant data  
+- Support for large datasets  
+- CSV-based input and output for easy integration  
+
+---
+
+## How It Works
+
+1. Reads metadata from a CSV file  
+2. Extracts composer names using pattern-based parsing  
+3. Applies strict validation rules to remove invalid entries  
+4. Normalizes valid names into a consistent format  
+5. Outputs clean and structured CSV files  
+
+---
+
+## Usage
+
+```bash
+python3 extract_composers.py --input input_file.csv
